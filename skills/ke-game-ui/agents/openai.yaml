@@ -1,0 +1,13 @@
+interface:
+  display_name: ke-game-ui
+  short_description: 通用游戏UI诊断与改版，柔和配色、成套按钮和专属图标，输出前纹理细节降低35%
+  default_prompt: 使用 $ke-game-ui 处理当前游戏界面，主动诊断与搭配配色，统一按钮和图标；所有UI输出前将纹理细节相对固定基准降低35%，保留文字和语义，完成检查。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
