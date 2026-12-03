@@ -1,12 +1,12 @@
-# ke-game-ui
+# ke-game-ui & ke-game-ui-impl
 
-让 AI 从玩家目标、游戏对象和美术语言出发，完成游戏 UI 的设计、改版、实现与审查。
+双 Skill 协同流水线：由设计线 **`ke-game-ui` (v1.6)** 产出统一画风设计图、全游戏 HUD 组件总表与 `ui-spec.json`，再由实现线 **`ke-game-ui-impl` (v1.0)** 严格按图切件、量测 `bbox` 并做运行截图逐区对账，彻底解决“设计图好看但实现走样”问题。
 
-**当前规则版本：v1.4。** 适用于 Cocos、Unity、Web 游戏的首页、HUD、按钮、图标、说明、教程、弹窗、设置、关卡、商店、背包与结算界面。
+**当前规则版本：`ke-game-ui` v1.6 · `ke-game-ui-impl` v1.0。** 适用于 Cocos、Unity、Web 游戏的首页、HUD、按钮、图标、说明、教程、弹窗、设置、关卡、商店、背包与结算界面。
 
-这是一套通用的 Agent Skill：包含执行流程、分类规范和项目模板。具体画风可以来自文字、参考图、已有项目档案，也可以由用户委托 AI 选择。包内没有特定游戏的设计示例图片、固定色板或项目档案。
+本仓库包含两个独立可安装的 Agent Skill：具体画风可以来自文字、参考图、已有项目档案，也可以由用户委托 AI 选择。包内没有特定游戏的设计示例图片、固定色板或项目档案。
 
-**三个默认要求：** 未指定色系时采用轻柔克制的配色，先收敛背景和次要操作，再适度突出本屏主操作并检查整屏平衡；按钮与 icon 按家族成套设计；所有 UI 输出前，将表面纹理细节相对固定基准降低 35%。用户明确的功能、内容和视觉锁定项必须保留。
+**四个默认要求：** 未指定色系时采用轻柔克制的配色，先收敛背景和次要操作，再适度突出本屏主操作并检查整屏平衡；按钮与 icon 按家族成套设计；所有 UI 输出前，将表面纹理细节相对固定基准降低 35%；首次／整屏／换风格生成设计图时，必须同步产出无动态文字可净切的全游戏 HUD 组件总表（已有确认总表时增量补件），实现阶段由 `ke-game-ui-impl` 100% 切图落地并截运行图对账。
 
 [安装](#安装) · [使用示例](#使用示例) · [核心规则](#核心规则) · [每次-ui-任务都加载](#每次-ui-任务都加载) · [规范索引](#规范索引)
 
@@ -23,7 +23,7 @@
 
 ## 安装
 
-实际安装单元是仓库中的 **[skills/ke-game-ui/](skills/ke-game-ui/)**。请保留完整目录，入口为 [SKILL.md](skills/ke-game-ui/SKILL.md)，其引用的 `references/`、`assets/` 和 `agents/` 也需要一起安装。
+仓库中包含两个独立安装单元：设计线 **[skills/ke-game-ui/](skills/ke-game-ui/)** 与实现线 **[skills/ke-game-ui-impl/](skills/ke-game-ui-impl/)**。请分别保留各自完整目录（含 `SKILL.md` 及引用的 `references/`、`assets/` 和 `agents/`）。
 
 ### Codex
 
@@ -31,7 +31,7 @@
 
 ```text
 $skill-installer
-请从 https://github.com/kelicblan/ke-game-ui 安装 skills/ke-game-ui 目录中的技能。
+请从 https://github.com/kelicblan/ke-game-ui 安装 skills/ke-game-ui 和 skills/ke-game-ui-impl 目录中的技能。
 ```
 
 也可以下载仓库 ZIP，或先克隆：
@@ -40,14 +40,14 @@ $skill-installer
 git clone https://github.com/kelicblan/ke-game-ui.git ke-game-ui-source
 ```
 
-然后把 `ke-game-ui-source/skills/ke-game-ui/` 整个目录复制到所需位置：
+然后把 `ke-game-ui-source/skills/ke-game-ui/` 和 `ke-game-ui-source/skills/ke-game-ui-impl/` 两个目录复制到所需位置：
 
 | 安装范围 | 最终入口路径 |
 | --- | --- |
-| 当前游戏项目 | `<游戏项目根目录>/.agents/skills/ke-game-ui/SKILL.md` |
-| 当前用户的多个项目 | `~/.agents/skills/ke-game-ui/SKILL.md` |
+| 当前游戏项目 | `<游戏项目根目录>/.agents/skills/ke-game-ui/SKILL.md` 与 `ke-game-ui-impl/SKILL.md` |
+| 当前用户的多个项目 | `~/.agents/skills/ke-game-ui/SKILL.md` 与 `ke-game-ui-impl/SKILL.md` |
 
-在 `/skills` 中检查是否可见，用 `$ke-game-ui` 显式调用。如果安装或更新后没有出现，重启 Codex。安装目录与调用方式依据 [OpenAI 官方 Skill 文档](https://learn.chatgpt.com/docs/build-skills)。
+在 `/skills` 中检查是否可见，设计阶段用 `$ke-game-ui`，按图施工实现阶段用 `$ke-game-ui-impl` 显式调用。如果安装或更新后没有出现，重启 Codex。安装目录与调用方式依据 [OpenAI 官方 Skill 文档](https://learn.chatgpt.com/docs/build-skills)。
 
 ### 其他开发工具与模型宿主
 
@@ -191,12 +191,26 @@ $ke-game-ui
 
 文字设计核对字体来源、单位、字号、行高、断行与真实显示尺度。实现阶段继续检查输入、热区、状态转换、遮罩、保存、返回与业务回调。静态检查、用户视觉确认、运行验证分别记录。
 
+### 6. 结构化规格、多屏闭环与外部参考协同
+
+- **渐进上下文纪律（共识 → 规格 → 按需看图）**：参考多张截图或外部参考库时，先提炼结构／流程共识摘要并沉淀结构化规格，仅在需要判断材质、造型或视觉验收时按需看图，避免无关截图稀释当前风格。
+- **机器可读规格（`ui-spec.json`）**：整屏新建、大改版或跨 Agent 工程交接时，可按需输出包含 `designTokens`、`uiTree`（区分全屏／覆盖层、拇指热区与显式 `N/A` 留空槽位）、`nineSlice` 与 `stateMachine` 的结构化规格；局部小改无须填写完整 JSON。
+- **多屏闭环节拍（`screen-flow.md`）**：跨屏路径按节拍记录所在屏幕／覆盖层、玩家意图、当前主操作与可用条件、异常分支与关闭／暂停契约，确保主焦点随当前可执行拍正确切换。
+- **可选外部 UI 参考 MCP 净化**：若宿主已接入 GamRef 等游戏 UI 参考 MCP，先拉取结构共识与流程规格，强制归类为“其他游戏结构参考”，剥离外部配色、货币与文案后再按本 Skill 规则重建（非强依赖，未配置时照常工作）。
+
+详见 [结构化规格与多屏流程](skills/ke-game-ui/references/structured-specs-and-flows.md)。
+
+### 7. 设计线出 HUD 总表，实现线 100% 切图对账落地
+
+- **设计线必出 HUD 总表**：调用 `ke-game-ui` 生成设计图时，首次／整屏／换风格或尚无确认总表时默认必须同时输出“目标效果图 + 无动态文字可净切的全游戏 HUD 组件总表 + 含 `bbox` 与 `hudKit` 的 `ui-spec.json`”；已有确认总表时局部改图只增量补件。详见 [HUD 组件总表规范](skills/ke-game-ui/references/hud-kit-sheet.md)。
+- **实现线零自由发挥**：工程还原阶段调用 `ke-game-ui-impl`（[SKILL.md](skills/ke-game-ui-impl/SKILL.md)），禁止退化成纯色矩形或 emoji，先拆透明净件并配置九宫格／三宫格，再用脚本量测 `bbox` 与色值还原布局，最后强制截取同比例运行图与设计图做 6 维并排对账，未通过前禁止交付。
+
 ## 每次 UI 任务都加载
 
 把下面片段加入游戏项目实际使用的 `AGENTS.md` 或等价规则入口，并保留原有项目要求。若工具需要明确路径，补充本机真实的 Skill 位置。
 
 ```text
-处理游戏 UI 前，调用 ke-game-ui 并读取其 SKILL.md；按任务读取相关分类规范。
+设计或改版游戏 UI 时，调用 ke-game-ui 并读取其 SKILL.md；按设计图编写运行界面代码时，调用 ke-game-ui-impl。
 先判断新建、主动诊断、延续修改或换风格，再读取实际存在且仍有效的项目档案。
 没有现成 UI 或档案时，从玩法、需求和风格输入开始，不要求用户先补齐文档。
 用户只觉得整体不对时，主动识别主色与问题，自主重配未锁定颜色。
@@ -207,6 +221,9 @@ $ke-game-ui
 按钮与 icon 按家族设计；局部任务继承有效母版，不直接使用 Web/App 默认图库成品。
 所有 UI 输出前，纹理细节相对固定基准降低 35%，保护文字、语义和必要明暗。
 已经简化的母版维持原目标，不重复连乘；无纹理区域保持无纹理。
+首次／整屏／换风格生成设计图时必须同步产出无动态文字可净切的全游戏 HUD 组件总表（已有确认总表时仅增量补件），并输出含 bbox 与 hudKit 的 ui-spec.json。
+实现阶段使用 ke-game-ui-impl 严禁纯色块／emoji 替代美术原稿，必须挂载透明切件并执行运行截图逐区并排对账。
+多参考或外部 UI 参考 MCP 遵循“共识 → 规格 → 按需看图”，剥离外部画风与业务数据后按本项目规格落地；整屏或多屏任务可按需沉淀结构化规格与节拍流程。
 给下游实际传递相关规则、具体参数、目标图和参考图及其用途。
 按本次阶段验收；工程或规范任务完成后更新相应项目档案。
 ```
@@ -215,7 +232,9 @@ $ke-game-ui
 
 ## 规范索引
 
-仓库根目录的 README 是安装与使用说明；`skills/ke-game-ui/` 是可独立复制的 Skill 包，共 18 个文件。
+仓库根目录的 README 是安装与使用说明；设计线 `skills/ke-game-ui/` 共 22 个文件，实现线 `skills/ke-game-ui-impl/` 共 9 个文件。
+
+### 设计线：`skills/ke-game-ui/`（22 个文件）
 
 | 文件 | 职责 |
 | --- | --- |
@@ -223,20 +242,38 @@ $ke-game-ui
 | [style-intake.md](skills/ke-game-ui/references/style-intake.md) | 新建、主动诊断、改版、换风格与参考图角色 |
 | [color-system.md](skills/ke-game-ui/references/color-system.md) | 主色提取、克制配色、操作饱和度层级、整屏平衡与可读性 |
 | [texture-detail.md](skills/ke-game-ui/references/texture-detail.md) | 纹理细节降低 35% 的基准、范围和验收 |
-| [layout.md](skills/ke-game-ui/references/layout.md) | 整体布局、关注顺序、HUD 与容器 |
+| [layout.md](skills/ke-game-ui/references/layout.md) | 整体布局、关注顺序、HUD、拇指热区、显式 `N/A` 空槽位与容器 |
 | [buttons.md](skills/ke-game-ui/references/buttons.md) | 按钮家族、入口、工具、渠道和状态控件 |
 | [icons-and-surfaces.md](skills/ke-game-ui/references/icons-and-surfaces.md) | 专属 icon、承托、方向、视角与材质一致性 |
 | [information.md](skills/ke-game-ui/references/information.md) | 状态、数值、说明与图解教程 |
 | [popups.md](skills/ke-game-ui/references/popups.md) | 弹窗类型、结构、遮罩与退出行为 |
 | [typography.md](skills/ke-game-ui/references/typography.md) | 字体、字号、单位、行高、断行和小屏验证 |
-| [generator-handoff.md](skills/ke-game-ui/references/generator-handoff.md) | 向图像工具或下游模型传递完整设计任务 |
+| [hud-kit-sheet.md](skills/ke-game-ui/references/hud-kit-sheet.md) | 首次／整屏／换风格必出全游戏 HUD 组件总表与增量补件规范 |
+| [generator-handoff.md](skills/ke-game-ui/references/generator-handoff.md) | 向图像工具或下游模型传递完整设计任务与 HUD 总表要求 |
 | [runtime-handoff.md](skills/ke-game-ui/references/runtime-handoff.md) | 可交互实现、资源拆分、组件与工程交接 |
+| [structured-specs-and-flows.md](skills/ke-game-ui/references/structured-specs-and-flows.md) | 渐进上下文纪律、机器可读规格、多屏节拍流程与外部参考 MCP 协同 |
 | [project-integration.md](skills/ke-game-ui/references/project-integration.md) | 开发工具接入、项目事实与通用规则的维护 |
 | [project-style.md](skills/ke-game-ui/assets/templates/project-style.md) | 项目风格记录模板 |
 | [screen-brief.md](skills/ke-game-ui/assets/templates/screen-brief.md) | 单屏或复杂改版简报模板 |
+| [screen-flow.md](skills/ke-game-ui/assets/templates/screen-flow.md) | 多屏闭环流转节拍模板 |
+| [ui-spec.json](skills/ke-game-ui/assets/templates/ui-spec.json) | 机器可读 UI 规格模板（含 `bbox`、`hudKit`、令牌、UI 树、九宫格、状态机） |
 | [review-checklist.md](skills/ke-game-ui/assets/templates/review-checklist.md) | 按交付阶段选择的验收模板 |
 | [openai.yaml](skills/ke-game-ui/agents/openai.yaml) | 适用宿主的展示与调用元数据 |
 | [icon.svg](skills/ke-game-ui/assets/icon.svg) | Skill 展示图标，不是游戏项目的 icon 套件 |
+
+### 实现线：`skills/ke-game-ui-impl/`（9 个文件）
+
+| 文件 | 职责 |
+| --- | --- |
+| [SKILL.md](skills/ke-game-ui-impl/SKILL.md) | 实现线总入口、四条施工铁律与 5 步还原流水线 |
+| [asset-slicing-and-nineslice.md](skills/ke-game-ui-impl/references/asset-slicing-and-nineslice.md) | HUD 总表拆图、去底防白边、九宫格／三宫格／等比模式校验 |
+| [layout-fidelity.md](skills/ke-game-ui-impl/references/layout-fidelity.md) | 归一化 `bbox` 量测、锚点比例、采样字色描边与 `N/A` 留空保护 |
+| [engine-binding.md](skills/ke-game-ui-impl/references/engine-binding.md) | Cocos Creator 3.x / Unity UGUI / Web & PixiJS 真实挂载与业务数据绑定 |
+| [visual-diff-gate.md](skills/ke-game-ui-impl/references/visual-diff-gate.md) | 运行截图 vs 原设计图 6 维并排对账门禁与强制返工闭环 |
+| [impl-handoff-checklist.md](skills/ke-game-ui-impl/assets/templates/impl-handoff-checklist.md) | 施工前 `bbox` 与切件映射核对表 |
+| [impl-diff-report.md](skills/ke-game-ui-impl/assets/templates/impl-diff-report.md) | 逐轮截图并排视觉对账与返工报告模板 |
+| [openai.yaml](skills/ke-game-ui-impl/agents/openai.yaml) | 实现线 Skill 展示与调用元数据 |
+| [icon.svg](skills/ke-game-ui-impl/assets/icon.svg) | 实现线 Skill 展示图标 |
 
 ## 项目档案放在哪里
 
@@ -249,8 +286,10 @@ Skill 保存通用执行方法，具体游戏的事实保存在项目中。项�
 | `docs/ui/TYPOGRAPHY.md` 或已有令牌文件 | 真实字体、字号、单位、行高和验证记录 |
 | `docs/ui/patterns/` 或已有组件规范 | 按钮、icon、弹窗、说明等项目约定与母版 |
 | `docs/ui/screens/` 或已有单屏目录 | 页面内容、行为、不变量与局部决策 |
+| `docs/ui/specs/`（可选） | 结构化 `*.ui-spec.json` 规格文件 |
+| `docs/ui/flows/`（可选） | 多屏闭环节拍流程文档 |
 
-项目风格、单屏简报和验收模板已附在 `assets/templates/`，按需使用。以上项目档案不会因为安装 Skill 自动生成，也不要求每次局部修改填写完整模板。
+项目风格、单屏简报、多屏流程、结构化规格和验收模板已附在 `assets/templates/`，按需使用。以上项目档案不会因为安装 Skill 自动生成，也不要求每次局部修改填写完整模板。
 
 ## 能力边界
 
@@ -262,6 +301,8 @@ Skill 保存通用执行方法，具体游戏的事实保存在项目中。项�
 
 | 版本 | 变化 |
 | --- | --- |
+| v1.6 + impl v1.0 | 设计线 `ke-game-ui` 新增“首次／整屏／换风格生图必出无文字可切图的全游戏 HUD 组件总表（已有确认总表时增量补件）”，`ui-spec.json` 补齐 `bbox` 与 `hudKit` 索引；新增独立实现线 Skill `ke-game-ui-impl`（v1.0），强制拆透明净件、九宫格、脚本量测 `bbox` 与运行截图 6 维并排对账返工 |
+| v1.5 | 引入“共识 → 规格 → 按需看图”渐进上下文纪律；新增机器可读 `ui-spec.json` 模板（设计令牌、UI 树、显式 `N/A` 空槽位、九宫格、状态机）与多屏节拍模板 `screen-flow.md`；补充拇指热区／全屏与覆盖层约束，以及可选外部 UI 参考 MCP 净化协同协议 |
 | v1.4 | 明确本屏主操作与可用条件；先收敛背景和次操作，再适度提高主按钮的相对饱和感；加入整屏平衡、广告状态与条件、共享主次变体及下游交接和验收 |
 | v1.3 | 将纹理细节降低 35% 加入总流程、分类规范、交接和验收；明确固定基准、保护项、无纹理区域及已简化母版不叠乘 |
 | v1.2 | 强化默认轻柔配色、用户表达模糊时的主动诊断与主色识别；建立成套按钮和项目专属 icon 的制作与检查流程 |

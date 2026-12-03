@@ -1,0 +1,13 @@
+interface:
+  display_name: ke-game-ui-impl
+  short_description: 按设计图100%切图还原游戏UI：先拆HUD透明切件并配九宫格，脚本量测bbox比例与色值，强制运行截图并排对账返工
+  default_prompt: 使用 $ke-game-ui-impl 按设计图100%还原实现游戏界面：禁止自由改风格或退化成纯色矩形与emoji；先从HUD组件总表拆出无文字透明切件并配置九宫格/三宫格，按ui-spec.json的bbox与实测比例还原布局和真实业务状态，最后运行渲染并截取同比例运行图与设计图逐区并排对账直到通过。
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true

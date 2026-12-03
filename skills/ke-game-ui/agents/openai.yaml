@@ -1,7 +1,7 @@
 interface:
   display_name: ke-game-ui
-  short_description: 通用游戏UI诊断与改版，克制配色突出主操作、成套按钮和专属图标，输出前纹理细节降低35%
-  default_prompt: 使用 $ke-game-ui 处理游戏界面：主动诊断配色，先收敛背景和次操作，再适度突出本屏可执行的主操作，检查整屏平衡；统一按钮与图标，输出前按固定基准降低35%纹理细节。
+  short_description: 通用游戏UI设计与改版，克制配色、成套按钮icon、纹理降35%，首次/整屏生图必出可切HUD总表并交接ke-game-ui-impl
+  default_prompt: 使用 $ke-game-ui 处理游戏界面设计：主动诊断配色，先收敛背景和次操作，再适度突出本屏可执行的主操作；统一按钮与图标，输出前按固定基准降低35%纹理细节；首次/整屏/换风格生成设计图时同步输出无文字可净切的全游戏HUD组件总表（已有确认总表时增量补件）及含bbox与hudKit的ui-spec.json，以便交接 $ke-game-ui-impl 100%还原实现。
   icon_small: assets/icon.svg
   icon_large: assets/icon.svg
 policy:

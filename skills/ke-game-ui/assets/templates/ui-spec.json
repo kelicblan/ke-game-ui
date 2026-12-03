@@ -1,0 +1,275 @@
+{
+  "schemaVersion": "ke-game-ui/1.6",
+  "meta": {
+    "project": "示例项目或待填写",
+    "screenId": "settlement_popup",
+    "screenType": "settlement",
+    "mode": "new | diagnose | continue | restyle",
+    "platform": "minigame | ios | android | pc | web",
+    "orientation": "portrait | landscape",
+    "targetViewport": {
+      "width": 750,
+      "height": 1334,
+      "unit": "px",
+      "status": "proposal"
+    },
+    "styleSource": "user_text | reference_image | project_archive | active_diagnosis | delegated_choice",
+    "designMockupPath": "docs/ui/screens/settlement_design.png",
+    "verificationState": {
+      "staticCheck": "pending",
+      "userVisualApproval": "pending",
+      "runtimeVerified": "pending"
+    }
+  },
+  "consensusDigest": {
+    "referencesUsed": [],
+    "structuralTakeaways": [
+      "顶部结果标题与核心数值分离，主操作置于拇指可达区，次要返回操作保持清楚可见"
+    ],
+    "strippedForeignItems": [
+      "剥离参考来源的高饱和渐变底板、外部货币与非当前需求的商业化入口"
+    ]
+  },
+  "hudKit": {
+    "status": "pending_generation | confirmed",
+    "mode": "full_sheet | incremental_patch",
+    "sheetPath": "docs/ui/hud_kit_sheet.png",
+    "backdropType": "transparent | flat_high_contrast",
+    "items": [
+      {
+        "id": "panel_main_bg",
+        "kind": "panel",
+        "sliceMode": "nine_slice",
+        "nineSliceRef": "panel_main_bg",
+        "states": ["normal"],
+        "bakedTextForbidden": true,
+        "notes": "主弹窗九宫格底板，中间区域纯平无文字"
+      },
+      {
+        "id": "btn_primary_pill",
+        "kind": "button",
+        "sliceMode": "nine_slice",
+        "nineSliceRef": "btn_primary_pill",
+        "states": ["normal", "pressed", "disabled"],
+        "bakedTextForbidden": true,
+        "notes": "主操作按钮无字母版"
+      },
+      {
+        "id": "btn_secondary_pill",
+        "kind": "button",
+        "sliceMode": "nine_slice",
+        "nineSliceRef": "btn_secondary_pill",
+        "states": ["normal", "pressed", "disabled"],
+        "bakedTextForbidden": true,
+        "notes": "次操作按钮无字母版"
+      },
+      {
+        "id": "bar_hp_track",
+        "kind": "progress_track",
+        "sliceMode": "three_slice",
+        "nineSliceRef": null,
+        "states": ["normal"],
+        "bakedTextForbidden": true,
+        "notes": "血条／进度条底槽，与填充条分层"
+      },
+      {
+        "id": "bar_hp_fill",
+        "kind": "progress_fill",
+        "sliceMode": "three_slice",
+        "nineSliceRef": null,
+        "states": ["normal"],
+        "bakedTextForbidden": true,
+        "notes": "血条／进度条填充层"
+      },
+      {
+        "id": "icon_currency_primary",
+        "kind": "icon",
+        "sliceMode": "fixed_aspect",
+        "nineSliceRef": null,
+        "states": ["normal"],
+        "bakedTextForbidden": true,
+        "notes": "项目专属主货币 icon，等比缩放"
+      }
+    ]
+  },
+  "designTokens": {
+    "paletteBasis": "default_restrained",
+    "colors": [
+      {
+        "role": "canvas_backdrop",
+        "valueOrToken": "color.bg.calm",
+        "surfaceOn": "root",
+        "lockStatus": "default_restrained",
+        "contrastTarget": "N/A",
+        "contrastStatus": "pending"
+      },
+      {
+        "role": "panel_surface",
+        "valueOrToken": "color.surface.card",
+        "surfaceOn": "canvas_backdrop",
+        "lockStatus": "proposal",
+        "contrastTarget": "N/A",
+        "contrastStatus": "pending"
+      },
+      {
+        "role": "text_primary",
+        "valueOrToken": "color.text.primary",
+        "surfaceOn": "panel_surface",
+        "lockStatus": "proposal",
+        "contrastTarget": ">= 4.5:1",
+        "contrastStatus": "pending"
+      },
+      {
+        "role": "action_primary",
+        "valueOrToken": "color.action.primary",
+        "surfaceOn": "panel_surface",
+        "lockStatus": "proposal",
+        "contrastTarget": ">= 3:1 (container) / >= 4.5:1 (label)",
+        "contrastStatus": "pending"
+      },
+      {
+        "role": "action_secondary",
+        "valueOrToken": "color.action.secondary",
+        "surfaceOn": "panel_surface",
+        "lockStatus": "proposal",
+        "contrastTarget": ">= 4.5:1",
+        "contrastStatus": "pending"
+      }
+    ],
+    "typography": {
+      "unit": "px",
+      "roles": {
+        "title": { "size": 36, "lineHeight": 44, "weight": "700", "status": "proposal" },
+        "body": { "size": 24, "lineHeight": 34, "weight": "400", "status": "proposal" },
+        "numeric": { "size": 40, "lineHeight": 46, "weight": "700", "status": "proposal" },
+        "button": { "size": 28, "lineHeight": 32, "weight": "600", "status": "proposal" }
+      }
+    },
+    "radiusAndSpacing": {
+      "panelRadius": 20,
+      "buttonRadius": 14,
+      "sectionGap": 20,
+      "contentPadding": 24,
+      "status": "proposal"
+    },
+    "textureReduction": {
+      "baseline": "fixed_initial_budget_v1",
+      "targetRatio": 0.65,
+      "alreadySimplified": false,
+      "noTextureAreas": ["text_block", "numeric_badge"],
+      "verificationMethod": "visual_inspection_required"
+    }
+  },
+  "uiTree": {
+    "id": "root_screen",
+    "role": "overlay",
+    "surfaceKind": "overlay",
+    "zone": "safe_area",
+    "bbox": [0.0, 0.0, 1.0, 1.0],
+    "interactive": true,
+    "children": [
+      {
+        "id": "main_panel",
+        "role": "container",
+        "surfaceKind": "panel",
+        "zone": "center_safe",
+        "bbox": [0.08, 0.22, 0.84, 0.56],
+        "hudAssetRef": "panel_main_bg",
+        "interactive": false,
+        "children": [
+          {
+            "id": "reward_summary",
+            "role": "status",
+            "surfaceKind": "panel",
+            "zone": "upper_body",
+            "bbox": [0.14, 0.30, 0.72, 0.18],
+            "interactive": false,
+            "children": []
+          },
+          {
+            "id": "optional_corner_badge",
+            "role": "slot",
+            "surfaceKind": "slot",
+            "zone": "top_right",
+            "bbox": [0.80, 0.23, 0.10, 0.06],
+            "interactive": false,
+            "status": "N/A",
+            "reason": "当前需求无附加角标，显式留空以防下游自行填充"
+          },
+          {
+            "id": "primary_action_btn",
+            "role": "action_primary",
+            "surfaceKind": "control",
+            "zone": "thumb_zone",
+            "bbox": [0.16, 0.62, 0.68, 0.075],
+            "hudAssetRef": "btn_primary_pill",
+            "interactive": true,
+            "primaryActionCondition": "action_available == true",
+            "family": "primary_pill_v1",
+            "children": []
+          },
+          {
+            "id": "secondary_back_btn",
+            "role": "action_secondary",
+            "surfaceKind": "control",
+            "zone": "thumb_zone",
+            "bbox": [0.24, 0.71, 0.52, 0.055],
+            "hudAssetRef": "btn_secondary_pill",
+            "interactive": true,
+            "family": "secondary_pill_v1",
+            "children": []
+          }
+        ]
+      }
+    ]
+  },
+  "nineSlice": [
+    {
+      "assetId": "panel_main_bg",
+      "applicable": true,
+      "sourceSize": { "w": 160, "h": 160 },
+      "borderInsets": { "top": 36, "right": 36, "bottom": 36, "left": 36 },
+      "stretchMode": "sliced",
+      "contentPadding": { "top": 24, "right": 24, "bottom": 24, "left": 24 },
+      "minSize": { "w": 120, "h": 120 },
+      "clipCheck": "外伸标题题签与底部投影需预留安全外边距，不随内容区裁切"
+    }
+  ],
+  "stateMachine": [
+    {
+      "componentId": "primary_action_btn",
+      "family": "primary_pill_v1",
+      "states": ["normal", "pressed", "disabled", "busy", "claimed"],
+      "transitions": [
+        {
+          "from": "normal",
+          "event": "pointer_down",
+          "guard": "action_available == true",
+          "to": "pressed",
+          "visualDelta": "压下位移与轻微明度变化，保持主操作识别"
+        },
+        {
+          "from": "pressed",
+          "event": "confirm_submit",
+          "guard": "requires_async == true",
+          "to": "busy",
+          "visualDelta": "显示等待状态并锁定重复点击，不伪装为已完成"
+        },
+        {
+          "from": "normal",
+          "event": "availability_lost",
+          "guard": "action_available == false",
+          "to": "disabled",
+          "visualDelta": "切回克制不可用变体，主焦点可让渡给当前可执行次操作"
+        },
+        {
+          "from": "busy",
+          "event": "claim_succeeded",
+          "guard": "reward_granted == true",
+          "to": "claimed",
+          "visualDelta": "显示真实已领取标记，不再保持可重复点击高亮"
+        }
+      ]
+    }
+  ]
+}
