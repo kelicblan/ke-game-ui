@@ -21,11 +21,28 @@
 
 ### Web / H5 / Canvas / PixiJS
 
-- **容器与缩放**：按设计稿宽高比建立等比缩放舞台（`aspect-ratio` + 安全区视口适配），避免宽屏拉扁或竖屏撑散。
+- **容器与真机清晰度（DPR 防模糊）**：按设计稿宽高比建立等比缩放舞台（`aspect-ratio` + 安全区视口适配）；自定义 Canvas / 小游戏物理画布按 `min(window.devicePixelRatio || 1, 2)` 倍率与准确逻辑窗口尺寸初始化并同步文字渲染分辨率，防止真机画面与字体发虚；通过脏矩形／按需重绘与首包本地资源控制加载时间（目标 `<= 3s`）及帧率稳定。
 - **切图与九宫格**：DOM 层使用 `border-image-source` + `border-image-slice: top right bottom left fill`（或 `9-slice` SVG/Canvas）；PixiJS v8 使用 `NineSliceSprite` 并传入实测 `leftWidth / topHeight / rightWidth / bottomHeight`。
 - **严禁业务 UI 库充数**：禁止用 Ant Design / Element Plus / Tailwind 默认白底圆角按钮直接替代设计图中的游戏按钮与弹窗面板；图标必须使用切出的 SVG/PNG 专属资源，禁止用 emoji。
 
-## 2. 状态机与真实业务绑定（防假界面）
+## 2. 移动端触控、真机交互与平台防坑清单
+
+| 常见故障 | 强制工程对策 |
+|---|---|
+| 摇杆方向反转、按键太贴边难按 | 核对摇杆水平拖拽矢量符号；左下摇杆与右下功能键距屏幕边缘与底边保留舒适操作内边距 |
+| 拖动地图／技能冷却水按着按着突然失灵 | 完整监听 `pointercancel / touchcancel / blur` 并强制释放输入锁定状态；避免全局拖拽与按钮事件互相吞噬 |
+| 鼠标改触控后，作用点被手指挡住 | 喷射／放置／瞄准类操作把真实作用点相对触控点向上或侧向偏移，避免被手指遮挡 |
+| 桌面滚轮可缩放、真机不能缩放 | 地图／法术树等缩放界面同时实现鼠标滚轮与真机双指捏合手势 |
+| 按钮点击音效延迟 | 预加载常用 UI 点击短音效，在 `pointerdown` 瞬间触发而非等回调或延迟创建音频实例 |
+| Web 渐变进度条在真机小游戏退化成纯灰 | 在目标小游戏真机（wx/tt）验证渐变、Shader 与 `Canvas/WebGL` 着色，不用真机不支持的滤镜特性 |
+
+### Android / Jetpack Compose 专项避坑（适用时）
+
+- **双层硬描边游戏字**：在 `Box` 内叠放同字号、同字重双 `Text`，底层设置 `Stroke(width, join = StrokeJoin.Round)` 外轮廓，上层铺纯白／奶油填充色。
+- **AdaptiveIcon 加载兼容**：禁止直接对自适应图标调用 `painterResource(R.mipmap.ic_launcher)`，改用 `ContextCompat.getDrawable(...)?.toBitmap()?.asImageBitmap()`。
+- **双面屏 ADB 抓主屏**：先 `dumpsys SurfaceFlinger --display-id` 确认主屏 ID 再 `screencap -d <displayId> -p` 存至 `/sdcard/` 后 `adb pull`（禁止在 PowerShell 用 `> out.png` 重定向破坏二进制 PNG）。
+
+## 3. 状态机与真实业务绑定（防假界面）
 
 | 检查点 | 施工要求 |
 |---|---|
